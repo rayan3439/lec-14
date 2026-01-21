@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: lightyellow;">
+    <h1>Check Weather</h1>
+
+   <form onsubmit="checkWeather(); return false;">
+    <input type=" type=" name="cityName" id="cityName">
+    <button aria-setsize="catch">
+        Check
+    </button>
+   </form>
+   <div id="weather" a></div>
+   <script>
+    function checkWeather() {
+        const cityRef = document.querySelector("#cityName")
+        const cityValue = cityRef.value
+        const weatherRef = document.querySelector("#weather")
+
+        //  API Calling
+        const cityRes = fetch(`https://p2pclouds.up.railway.app/v1/learn/weather?city=${cityValue}`)
+
+        cityRes.then((data) => {
+            return data.json()
+        }).then((data) => {
+            weatherRef.innerHTML = `${cityValue} Its Temperature feels like is ${data["current"]["feelslike_c"]}`
+        }).catch((err) => {
+            console.log(err)
+        })
+
+    }         const weatherRes = new Promise((resolve, reject) => {
+            if(5>3){
+                resolve({ weather: "10 Degree"})
+            }else {
+                reject({ message: "Something went wrong"})
+            }
+         })
+
+         weatherRes.then((date) => {
+            console.log("i am then")
+            console.log(date)
+         }).catch((error) => {
+            console.log("I am catch") 
+            console.log(error) 
+         })
+j
+        //  API Calling
+        const cityRes = fetch("https://p2pclouds.up.railway.app/v1/learn/weather?city=Lahore")
+
+        cityRes.then((data) => {
+            return data.jason()
+        }).then((data) => {
+            console.log(data)
+        }).catch((err) => {
+            console.log(err)
+        })
+
+   </script>
+   
+
+       
+   
+</body>
+</html>
